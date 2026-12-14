@@ -8,3 +8,6 @@ node_modules/
 /playwright/.auth/
 .env
 /pdf-report/
+
+# Metadatos NTFS de Windows (invalidos en Windows, se cuelan al copiar a WSL)
+*:Zone.Identifier
