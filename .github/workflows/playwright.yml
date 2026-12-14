@@ -26,6 +26,11 @@ jobs:
     timeout-minutes: 60
     # Versión fija: ubuntu-latest pasó a 26.04 y Playwright 1.58 no tiene Chromium para esa versión.
     runs-on: ubuntu-24.04
+    # Imagen oficial de Playwright con Chromium y sus dependencias ya instaladas
+    # (evita el "playwright install --with-deps", que es lento y a veces se cuelga en apt).
+    # IMPORTANTE: la versión debe coincidir con @playwright/test en package-lock.json.
+    container:
+      image: mcr.microsoft.com/playwright:v1.58.2-noble
     env:
       # Configurados en Settings → Secrets and variables → Actions
       BASE_URL: ${{ secrets.BASE_URL }}
@@ -52,9 +57,6 @@ jobs:
 
       - name: Instalar dependencias
         run: npm ci
-
-      - name: Instalar navegador Chromium
-        run: npx playwright install --with-deps chromium
 
       - name: Ejecutar regresión
         run: npm run regresion
